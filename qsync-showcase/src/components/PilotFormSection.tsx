@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Loader2, MapPin, Phone, Store, AlertCircle, Users } from 'lucide-react';
+import { CheckCircle2, Loader2, MapPin, Phone, Store, AlertCircle } from 'lucide-react';
 import { PILOT_TEAM } from '../data/mockData';
 import { MailNote } from './MailNote';
 
@@ -22,14 +22,14 @@ export function PilotFormSection() {
   const validate = () => {
     const next: typeof fieldErrors = {};
     if (!brandName.trim()) {
-      next.brandName = 'Vui lòng nhập tên thương hiệu hoặc quán.';
+      next.brandName = 'Vui lòng nhập tên quán hoặc thương hiệu.';
     }
     const digits = phone.replace(/[^\d]/g, '');
     if (!digits || digits.length < 9 || digits.length > 11) {
       next.phone = 'Vui lòng nhập số điện thoại hợp lệ (9–11 số).';
     }
     if (!location.trim()) {
-      next.location = 'Vui lòng nhập địa chỉ hoặc khu vực khảo sát.';
+      next.location = 'Vui lòng nhập địa điểm khảo sát.';
     }
     setFieldErrors(next);
     return Object.keys(next).length === 0;
@@ -47,71 +47,68 @@ export function PilotFormSection() {
     setTimeout(() => {
       if (simulateError) {
         setStatus('error');
-        setErrorMessage('Mô phỏng lỗi gửi mạng (MOCK). Dữ liệu vẫn được giữ trên form để thử lại.');
+        setErrorMessage('Mô phỏng lỗi gửi mạng (MOCK). Dữ liệu vẫn được giữ lại để thử gửi lại.');
         return;
       }
       setStatus('success');
-    }, 650);
+    }, 550);
   };
 
   return (
-    <section id="pilot" className="py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left: Pilot pitch & early-stage team */}
+    <section id="pilot" className="bg-[#F6F4EF] py-20 lg:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
+          {/* Left: Pitch + Early-stage team */}
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-teal-300">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0F6A62]">
               Khảo sát Pilot thực địa
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#141413] sm:text-4xl">
               Thí điểm gọn tại 1 điểm bán trước khi nhân chuỗi
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300">
-              Đội ngũ triển khai Q-SYNC cùng <MailNote compact /> kiểm tra thực tế ánh sáng, góc đặt màn hình và vùng phủ sóng Wi-Fi để đề xuất phương án phù hợp nhất cho quán.
+            <p className="mt-4 text-base leading-relaxed text-[#42403C]">
+              Đội ngũ triển khai Q-SYNC cùng <MailNote /> kiểm tra ánh sáng, góc đặt màn hình và vùng phủ sóng Wi-Fi để đề xuất cấu hình vừa vặn nhất.
             </p>
 
-            <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
-              <h3 className="flex items-center gap-2 text-sm font-bold text-slate-100">
-                <Users className="h-4 w-4 text-teal-300" aria-hidden="true" />
-                Đội ngũ giai đoạn đầu phụ trách Pilot
-              </h3>
-              <ul className="mt-4 space-y-3.5 text-sm">
-                {PILOT_TEAM.map((member) => (
-                  <li key={member.name} className="border-b border-slate-800/80 pb-3 last:border-0 last:pb-0">
+            <div className="mt-9 border-t border-[#E0DCD2] pt-6">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#5C5A55]">
+                Đội ngũ giai đoạn đầu
+              </p>
+              <ul className="mt-4 space-y-4 text-sm">
+                {PILOT_TEAM.map((m) => (
+                  <li key={m.name}>
                     <div className="flex flex-wrap items-baseline gap-2">
-                      <span className="font-semibold text-slate-100">{member.name}</span>
-                      <span className="font-mono text-[11px] text-teal-300">{member.role}</span>
+                      <span className="font-semibold text-[#141413]">{m.name}</span>
+                      <span className="font-mono text-[11px] text-[#0F6A62]">{m.role}</span>
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{member.scope}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#5C5A55]">{m.scope}</p>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
 
-          {/* Right: 3-field minimal Pilot Form */}
+          {/* Right: Minimal 3-field Pilot Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-slate-800 bg-[#0D1526] p-6 sm:p-8 shadow-2xl shadow-teal-950/15">
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-lg font-bold text-slate-50">Đăng ký khảo sát Pilot</h3>
-                <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 font-mono text-[11px] text-amber-200">
-                  MOCK MODE · Lưu cục bộ
-                </span>
+            <div className="rounded-3xl border border-[#E0DCD2] bg-white p-6 sm:p-10 shadow-[0_18px_50px_-30px_rgba(20,20,19,0.2)]">
+              <div className="mb-7 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#ECE8DF] pb-4">
+                <h3 className="text-xl font-bold text-[#141413]">Đăng ký khảo sát Pilot</h3>
+                <span className="font-mono text-[11px] text-[#5C5A55]">MOCK · Lưu cục bộ</span>
               </div>
 
               {status === 'success' ? (
-                <div className="rounded-xl border border-teal-400/40 bg-teal-500/10 p-6">
+                <div className="rounded-2xl bg-[#E6F0EE] p-6">
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-300" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0F6A62]" aria-hidden="true" />
                     <div>
-                      <h4 className="text-base font-bold text-teal-100">
+                      <h4 className="text-base font-bold text-[#141413]">
                         Đã ghi nhận đăng ký khảo sát (mô phỏng)
                       </h4>
-                      <p className="mt-2 text-sm text-slate-200">
-                        Thương hiệu: <strong>{brandName}</strong> · SĐT: <strong>{phone}</strong> · Địa điểm: <strong>{location}</strong>.
+                      <p className="mt-2 text-sm text-[#2F3E3B]">
+                        Quán: <strong>{brandName}</strong> · SĐT: <strong>{phone}</strong> · Địa điểm: <strong>{location}</strong>.
                       </p>
-                      <p className="mt-2 text-xs text-slate-300">
-                        Lưu ý: Form đang chạy ở chế độ <strong>mock</strong> nên chưa gửi dữ liệu ra máy chủ thật.
+                      <p className="mt-2 text-xs text-[#5C5A55]">
+                        Chế độ hiện tại là mock — chưa gửi dữ liệu ra máy chủ thật.
                       </p>
                       <button
                         type="button"
@@ -121,7 +118,7 @@ export function PilotFormSection() {
                           setPhone('');
                           setLocation('');
                         }}
-                        className="mt-4 rounded-lg border border-teal-400/40 bg-slate-950 px-4 py-2 text-xs font-semibold text-teal-200 hover:bg-slate-900"
+                        className="mt-4 text-xs font-semibold text-[#0F6A62] underline underline-offset-4 hover:text-[#141413]"
                       >
                         Tạo đăng ký thử mới
                       </button>
@@ -130,11 +127,10 @@ export function PilotFormSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  {/* Field 1 */}
                   <div>
-                    <label htmlFor="pilot-brand" className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-200">
-                      <Store className="h-4 w-4 text-teal-300" aria-hidden="true" />
-                      Tên thương hiệu / Quán <span className="text-rose-400">*</span>
+                    <label htmlFor="pilot-brand" className="mb-1.5 flex items-center gap-2 text-sm font-medium text-[#141413]">
+                      <Store className="h-4 w-4 text-[#0F6A62]" aria-hidden="true" />
+                      Tên quán <span className="text-[#9E3B2E]">*</span>
                     </label>
                     <input
                       id="pilot-brand"
@@ -144,18 +140,17 @@ export function PilotFormSection() {
                       onChange={(e) => setBrandName(e.target.value)}
                       placeholder="Ví dụ: Cafe Sáng Mới — Quận 1"
                       aria-invalid={Boolean(fieldErrors.brandName)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-teal-400 focus:outline-none"
+                      className="w-full rounded-xl border border-[#D8D3C8] bg-[#FBFAF7] px-4 py-3 text-base text-[#141413] placeholder:text-[#8E8A80] transition focus:border-[#0F6A62] focus:bg-white focus:outline-none sm:text-sm"
                     />
                     {fieldErrors.brandName && (
-                      <p className="mt-1.5 text-xs text-rose-300">{fieldErrors.brandName}</p>
+                      <p className="mt-1.5 text-xs text-[#9E3B2E]">{fieldErrors.brandName}</p>
                     )}
                   </div>
 
-                  {/* Field 2 */}
                   <div>
-                    <label htmlFor="pilot-phone" className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-200">
-                      <Phone className="h-4 w-4 text-teal-300" aria-hidden="true" />
-                      Số điện thoại liên hệ <span className="text-rose-400">*</span>
+                    <label htmlFor="pilot-phone" className="mb-1.5 flex items-center gap-2 text-sm font-medium text-[#141413]">
+                      <Phone className="h-4 w-4 text-[#0F6A62]" aria-hidden="true" />
+                      Số điện thoại <span className="text-[#9E3B2E]">*</span>
                     </label>
                     <input
                       id="pilot-phone"
@@ -165,18 +160,17 @@ export function PilotFormSection() {
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="Ví dụ: 0901 234 567"
                       aria-invalid={Boolean(fieldErrors.phone)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-teal-400 focus:outline-none"
+                      className="w-full rounded-xl border border-[#D8D3C8] bg-[#FBFAF7] px-4 py-3 text-base text-[#141413] placeholder:text-[#8E8A80] transition focus:border-[#0F6A62] focus:bg-white focus:outline-none sm:text-sm"
                     />
                     {fieldErrors.phone && (
-                      <p className="mt-1.5 text-xs text-rose-300">{fieldErrors.phone}</p>
+                      <p className="mt-1.5 text-xs text-[#9E3B2E]">{fieldErrors.phone}</p>
                     )}
                   </div>
 
-                  {/* Field 3 */}
                   <div>
-                    <label htmlFor="pilot-location" className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-200">
-                      <MapPin className="h-4 w-4 text-teal-300" aria-hidden="true" />
-                      Địa điểm khảo sát <span className="text-rose-400">*</span>
+                    <label htmlFor="pilot-location" className="mb-1.5 flex items-center gap-2 text-sm font-medium text-[#141413]">
+                      <MapPin className="h-4 w-4 text-[#0F6A62]" aria-hidden="true" />
+                      Địa điểm khảo sát <span className="text-[#9E3B2E]">*</span>
                     </label>
                     <input
                       id="pilot-location"
@@ -186,17 +180,17 @@ export function PilotFormSection() {
                       onChange={(e) => setLocation(e.target.value)}
                       placeholder="Ví dụ: 120 Nguyễn Đình Chiểu, Q.3, TP.HCM"
                       aria-invalid={Boolean(fieldErrors.location)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-teal-400 focus:outline-none"
+                      className="w-full rounded-xl border border-[#D8D3C8] bg-[#FBFAF7] px-4 py-3 text-base text-[#141413] placeholder:text-[#8E8A80] transition focus:border-[#0F6A62] focus:bg-white focus:outline-none sm:text-sm"
                     />
                     {fieldErrors.location && (
-                      <p className="mt-1.5 text-xs text-rose-300">{fieldErrors.location}</p>
+                      <p className="mt-1.5 text-xs text-[#9E3B2E]">{fieldErrors.location}</p>
                     )}
                   </div>
 
                   {status === 'error' && errorMessage && (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3.5 text-xs text-rose-200"
+                      className="flex items-start gap-2.5 rounded-xl bg-[#FAEDE9] p-3.5 text-xs text-[#8C2F23]"
                     >
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{errorMessage}</span>
@@ -204,22 +198,22 @@ export function PilotFormSection() {
                   )}
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-400">
+                    <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#5C5A55]">
                       <input
                         type="checkbox"
                         checked={simulateError}
                         onChange={(e) => setSimulateError(e.target.checked)}
-                        className="h-3.5 w-3.5 rounded border-slate-600 bg-slate-950 accent-teal-500"
+                        className="h-3.5 w-3.5 accent-[#0F6A62]"
                       />
-                      Mô phỏng trạng thái lỗi gửi form
+                      Mô phỏng lỗi gửi form
                     </label>
-                    <span className="text-[11px] text-slate-500">Chỉ 3 trường bắt buộc</span>
+                    <span className="text-[11px] text-[#78756E]">Chỉ 3 trường bắt buộc</span>
                   </div>
 
                   <button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-teal-500 text-sm font-bold text-slate-950 transition hover:bg-teal-400 disabled:opacity-60"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#141413] text-sm font-semibold text-[#F6F4EF] transition hover:bg-[#0F6A62] disabled:opacity-60"
                   >
                     {status === 'loading' ? (
                       <>
@@ -230,10 +224,6 @@ export function PilotFormSection() {
                       'Gửi yêu cầu khảo sát Pilot'
                     )}
                   </button>
-
-                  <p className="text-center text-xs text-slate-400">
-                    Chế độ hiện tại là <strong>mock cục bộ</strong> — khi triển khai thật sẽ nối tới API/CRM theo cấu hình AdolSoft.
-                  </p>
                 </form>
               )}
             </div>
@@ -243,4 +233,3 @@ export function PilotFormSection() {
     </section>
   );
 }
-

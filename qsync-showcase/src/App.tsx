@@ -1,108 +1,89 @@
 import { useEffect, useState } from 'react';
-import { Eye, EyeOff, Wifi } from 'lucide-react';
-import { HeroSection } from './components/HeroSection';
-import { ScrollySection } from './components/ScrollySection';
-import { DemoSandbox } from './components/DemoSandbox';
-import { BeforeAfterSection } from './components/BeforeAfterSection';
+import { ArrowDown, Sparkles, Wifi } from 'lucide-react';
+import { SpatialWalkthrough } from './components/SpatialWalkthrough';
 import { PilotFormSection } from './components/PilotFormSection';
 import { MailNote } from './components/MailNote';
 import { probePreferredRenderer } from './three/renderer';
 import type { RendererInfo } from './types';
 
 export function App() {
-  const [enable3D, setEnable3D] = useState(true);
+  const [enableEffects, setEnableEffects] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [rendererInfo, setRendererInfo] = useState<RendererInfo>({
     mode: 'webgl2',
     label: 'WebGL 2',
-    detail: 'Đang kiểm tra khả năng WebGPU / WebGL 2...',
+    detail: 'Đang kiểm tra WebGPU / WebGL 2...',
   });
 
   useEffect(() => {
-    // Respect OS prefers-reduced-motion
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener('change', handler);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
 
-    // Probe WebGPU first, then WebGL 2 / 1 / 2D fallback
     let active = true;
     probePreferredRenderer().then((info) => {
       if (!active) return;
       setRendererInfo(info);
       if (info.mode === 'fallback-2d') {
-        setEnable3D(false);
+        setEnableEffects(false);
       }
     });
 
     return () => {
       active = false;
-      mq.removeEventListener('change', handler);
+      mq.removeEventListener('change', onChange);
     };
   }, []);
 
+  const scrollToPilot = () => {
+    document.getElementById('pilot')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
+
   return (
-    <div className="min-h-screen bg-[#0B1120] text-[#F8FAFC]">
-      {/* Skip to content link for keyboard accessibility */}
+    <div className="min-h-screen bg-[#F6F4EF] text-[#141413]">
       <a
-        href="#demo"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-teal-400 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-slate-950"
+        href="#spatial"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#0F6A62] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
       >
-        Chuyển tới khu vực Demo Sandbox
+        Chuyển tới không gian 3D tương tác
       </a>
 
-      {/* Minimal Editorial Header */}
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-slate-800/80 bg-[#0B1120]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-          <a href="#hero" className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-50">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-400/40 bg-teal-500/15 text-teal-300">
+      {/* Minimal Editorial Light Header */}
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-[#E0DCD2]/90 bg-[#F6F4EF]/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+          <a href="#intro" className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#141413]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#141413] text-[#F6F4EF]">
               <Wifi className="h-4 w-4" aria-hidden="true" />
             </span>
             <span>Q-SYNC</span>
-            <span className="hidden text-xs font-normal text-slate-400 sm:inline">
+            <span className="hidden text-xs font-normal text-[#5C5A55] sm:inline">
               · Order 1 chạm
             </span>
           </a>
 
-          <nav aria-label="Điều hướng chính" className="hidden items-center gap-6 text-xs font-medium text-slate-300 md:flex">
-            <a href="#architecture" className="transition hover:text-teal-300">
-              Kiến trúc 3 lớp
+          <nav aria-label="Điều hướng" className="hidden items-center gap-7 text-xs font-medium text-[#5C5A55] md:flex">
+            <a href="#spatial" className="transition hover:text-[#141413]">
+              Không gian 3D
             </a>
-            <a href="#demo" className="transition hover:text-teal-300">
-              Demo 3 Tab
-            </a>
-            <a href="#compare" className="transition hover:text-teal-300">
-              Trước / Sau
-            </a>
-            <a href="#pilot" className="transition hover:text-teal-300">
+            <a href="#pilot" className="transition hover:text-[#141413]">
               Khảo sát Pilot
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => setEnable3D((v) => !v)}
-              aria-pressed={!enable3D}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-teal-400/60 hover:text-teal-200"
+              onClick={() => setEnableEffects((v) => !v)}
+              aria-pressed={!enableEffects}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D3C8] bg-white px-3 py-1.5 text-[11px] font-medium text-[#141413] transition hover:border-[#0F6A62] hover:text-[#0F6A62]"
             >
-              {enable3D && rendererInfo.mode !== 'fallback-2d' ? (
-                <>
-                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">Tắt 3D</span>
-                  <span className="sm:hidden">2D</span>
-                </>
-              ) : (
-                <>
-                  <Eye className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
-                  <span className="hidden sm:inline">Bật 3D</span>
-                  <span className="sm:hidden">3D</span>
-                </>
-              )}
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              {enableEffects && rendererInfo.mode !== 'fallback-2d' ? 'Tắt hiệu ứng' : 'Bật hiệu ứng'}
             </button>
             <a
               href="#pilot"
-              className="rounded-lg bg-teal-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-teal-400"
+              className="rounded-full bg-[#0F6A62] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0B534C]"
             >
               Pilot
             </a>
@@ -111,35 +92,64 @@ export function App() {
       </header>
 
       <main>
-        <HeroSection
-          enable3D={enable3D}
-          onToggle3D={() => setEnable3D((v) => !v)}
+        {/* Minimal Editorial Light Intro Hero */}
+        <section id="intro" className="border-b border-[#E0DCD2] pt-28 pb-16 sm:pt-36 sm:pb-24">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="max-w-3xl">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0F6A62]">
+                Interactive Product Showcase · AdolSoft
+              </p>
+              <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#141413] leading-[1.06] sm:text-6xl">
+                Chạm Wi-Fi là mở thực đơn.
+              </h1>
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#42403C] sm:text-xl">
+                <strong className="font-semibold text-[#141413]">Q-SYNC — Order 1 chạm</strong> dẫn khách vào thực đơn qua điểm chạm Wi-Fi nội bộ, đi cùng <MailNote firstMention /> để quầy bếp luôn giữ được đơn khi thiết bị hoặc mạng gặp sự cố.
+              </p>
+
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a
+                  href="#spatial"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#141413] px-7 py-3 text-sm font-semibold text-[#F6F4EF] transition hover:bg-[#0F6A62]"
+                >
+                  Vào không gian 3D
+                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href="#pilot"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#D8D3C8] bg-white px-7 py-3 text-sm font-semibold text-[#141413] transition hover:border-[#0F6A62] hover:text-[#0F6A62]"
+                >
+                  Đăng ký khảo sát Pilot
+                </a>
+              </div>
+
+              <div className="mt-12 flex flex-wrap gap-x-8 gap-y-2 border-t border-[#E0DCD2] pt-6 font-mono text-[11px] text-[#5C5A55]">
+                <span>Native Scrolling (không scrolljacking)</span>
+                <span>{enableEffects && rendererInfo.mode !== 'fallback-2d' ? rendererInfo.label : 'Chế độ 2D nhẹ'}</span>
+                <span>MOCK: IP/VIP alert · Zalo Bot · VietQR</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Full-Scene 3D Spatial Walkthrough (0–100% Native Scroll) */}
+        <SpatialWalkthrough
+          enable3D={enableEffects}
           reducedMotion={reducedMotion}
-          rendererInfo={rendererInfo}
+          onJumpToPilot={scrollToPilot}
         />
-        <ScrollySection
-          enable3D={enable3D}
-          reducedMotion={reducedMotion}
-          rendererInfo={rendererInfo}
-        />
-        <DemoSandbox />
-        <BeforeAfterSection />
+
+        {/* Minimal 3-Field Pilot Form */}
         <PilotFormSection />
       </main>
 
-      <footer className="border-t border-slate-800/80 bg-slate-950/80 py-10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div className="space-y-1">
-            <p className="font-medium text-slate-200">
-              Q-SYNC — Order 1 chạm · AdolSoft Showcase
-            </p>
-            <p>
-              Thuật ngữ <MailNote compact /> = Mesh-networked Auxiliary Information Layer, dùng để dự phòng &amp; báo đơn song song.
-            </p>
-          </div>
-          <div className="font-mono text-[11px] text-slate-500">
-            Native Scroll · Mock Data · DPR ≤ 2 · {reducedMotion ? 'Reduced Motion ON' : 'Standard Motion'}
-          </div>
+      <footer className="border-t border-[#E0DCD2] bg-[#ECE8DF]/55 py-10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 text-xs text-[#5C5A55] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="font-medium text-[#141413]">
+            Q-SYNC — Order 1 chạm · AdolSoft Showcase
+          </p>
+          <p>
+            <MailNote /> = Mesh-networked Auxiliary Information Layer · {reducedMotion ? 'Reduced Motion ON' : 'Standard Motion'}
+          </p>
         </div>
       </footer>
     </div>
@@ -147,4 +157,3 @@ export function App() {
 }
 
 export default App;
-

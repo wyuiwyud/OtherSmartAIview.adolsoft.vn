@@ -62,7 +62,7 @@ export function HeroSection({ enable3D, onToggle3D, reducedMotion, rendererInfo 
   return (
     <section
       id="hero"
-      className="relative editorial-grid border-b border-slate-800/80 pt-24 pb-16 lg:pt-28 lg:pb-24"
+      className="relative editorial-grid border-b border-slate-800/80 pt-20 pb-14 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -86,15 +86,14 @@ export function HeroSection({ enable3D, onToggle3D, reducedMotion, rendererInfo 
 
             <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-slate-300">
               <strong className="font-semibold text-slate-100">Q-SYNC — Order 1 chạm</strong> dùng điểm chạm Wi-Fi nội bộ làm cửa vào thực đơn điện tử ngay tại bàn. Đi kèm{' '}
-              <MailNote /> để đơn hàng luôn có đường lui rõ ràng khi thiết bị khách không tự bật menu hoặc mạng trục trặc.
+              <MailNote firstMention /> để đơn hàng luôn có đường lui rõ ràng khi thiết bị khách không tự bật menu hoặc mạng trục trặc.
             </p>
 
             {/* Honest engineering note right next to primary value prop */}
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4 text-sm text-slate-300">
+            <div className="mt-6 flex items-start gap-3 border-l-2 border-teal-400/60 pl-4 text-sm text-slate-300">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
               <p className="leading-relaxed">
-                <strong className="font-medium text-slate-100">Cam kết minh bạch:</strong> Không có hệ thống nào tự bật Captive Portal 100% trên mọi dòng điện thoại. Nếu máy khách đứng im, nhân viên có sẵn Web nội bộ bấm hộ và luồng Zalo Bot dự phòng của{' '}
-                <MailNote compact />.
+                <strong className="font-medium text-slate-100">Cam kết minh bạch:</strong> Không có hệ thống nào tự bật Captive Portal 100% trên mọi dòng điện thoại. Khi máy khách đứng im, nhân viên có sẵn Web nội bộ bấm hộ và luồng Zalo Bot dự phòng của <MailNote />.
               </p>
             </div>
 
@@ -102,21 +101,21 @@ export function HeroSection({ enable3D, onToggle3D, reducedMotion, rendererInfo 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href="#demo"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-teal-400 focus-visible:outline-cyan-300"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-teal-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-teal-400 focus-visible:outline-cyan-300"
               >
                 Dùng thử Demo ngay
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href="#pilot"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-teal-400/60 hover:text-teal-200"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-teal-400/60 hover:text-teal-200"
               >
                 Đăng ký khảo sát Pilot
               </a>
             </div>
 
             {/* Quick telemetry strip */}
-            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-slate-800/80 pt-6 text-left">
+            <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-slate-800/80 pt-6 text-left sm:mt-10 sm:grid-cols-3">
               <div>
                 <dt className="text-xs text-slate-400">Đường vào chính</dt>
                 <dd className="mt-1 text-sm font-semibold text-slate-100">Wi-Fi nội bộ</dd>
@@ -125,7 +124,7 @@ export function HeroSection({ enable3D, onToggle3D, reducedMotion, rendererInfo 
                 <dt className="text-xs text-slate-400">Đường lui dự phòng</dt>
                 <dd className="mt-1 text-sm font-semibold text-slate-100">Web NV + Zalo Bot</dd>
               </div>
-              <div>
+              <div className="col-span-2 sm:col-span-1">
                 <dt className="text-xs text-slate-400">Trạng thái tích hợp</dt>
                 <dd className="mt-1 font-mono text-xs font-medium text-amber-300">MOCK LOCAL</dd>
               </div>

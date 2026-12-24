@@ -1,0 +1,12 @@
+{
+  "installCommand": "npm --prefix qsync-showcase install",
+  "buildCommand": "npm --prefix qsync-showcase run build",
+  "outputDirectory": "qsync-showcase/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+

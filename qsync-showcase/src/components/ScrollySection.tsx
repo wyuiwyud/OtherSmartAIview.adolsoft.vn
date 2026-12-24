@@ -124,7 +124,7 @@ export function ScrollySection({ enable3D, reducedMotion, rendererInfo }: Scroll
             Kiến trúc 3 lớp · Native Scroll
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-            Bóc tách từng lớp từ điểm chạm Wi-Fi đến đường lui <MailNote compact />
+            Bóc tách từng lớp từ điểm chạm Wi-Fi đến đường lui <MailNote />
           </h2>
           <p className="mt-3 text-base text-slate-300">
             Cuộn tự nhiên để xem từng tầng vận hành — trang không khóa tốc độ cuộn và không ẩn thông tin quan trọng trong texture 3D.

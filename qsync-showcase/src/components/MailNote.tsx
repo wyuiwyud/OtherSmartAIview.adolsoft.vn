@@ -1,18 +1,18 @@
 interface MailNoteProps {
-  compact?: boolean;
+  /** Only show full "(lưới dự phòng, không phải email)" on first appearance. */
+  firstMention?: boolean;
 }
 
-/**
- * Ensures every mention of MAIL stays clearly distinguished from email.
- */
-export function MailNote({ compact = false }: MailNoteProps) {
-  return (
-    <span className="inline-flex items-baseline gap-1">
-      <strong className="font-semibold text-teal-300">MAIL</strong>
-      <span className={compact ? 'text-[0.82em] text-slate-400 font-normal' : 'text-xs text-slate-400 font-normal'}>
-        (mạng lưới dự phòng, không phải email)
+export function MailNote({ firstMention = false }: MailNoteProps) {
+  if (firstMention) {
+    return (
+      <span>
+        <strong className="font-semibold text-[#0F6A62]">MAIL</strong>{' '}
+        <span className="font-normal text-[#5C5A55]">
+          (lưới dự phòng, không phải email)
+        </span>
       </span>
-    </span>
-  );
+    );
+  }
+  return <strong className="font-semibold text-[#0F6A62]">MAIL</strong>;
 }
-

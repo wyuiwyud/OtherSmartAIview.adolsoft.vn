@@ -18,6 +18,7 @@ const AFTER_POINTS = [
 
 export function BeforeAfterSection() {
   const [split, setSplit] = useState(50);
+  const [mobileSide, setMobileSide] = useState<'after' | 'before'>('after');
 
   return (
     <section id="compare" className="border-b border-slate-800/80 py-20 lg:py-28">
@@ -27,22 +28,89 @@ export function BeforeAfterSection() {
             So sánh Trước / Sau
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-            QR dán bàn truyền thống vs Q-SYNC &amp; <MailNote compact />
+            QR dán bàn truyền thống vs Q-SYNC &amp; <MailNote />
           </h2>
           <p className="mt-3 text-base text-slate-300">
-            Kéo thanh đối chiếu (hoặc dùng phím mũi tên trái/phải) để xem sự khác biệt về trải nghiệm khách và đường lui vận hành.
+            <span className="sm:hidden">Chạm nút để đối chiếu trực tiếp trải nghiệm trước và sau.</span>
+            <span className="hidden sm:inline">Kéo thanh đối chiếu (hoặc dùng phím mũi tên trái/phải) để xem sự khác biệt về trải nghiệm khách và đường lui vận hành.</span>
           </p>
         </div>
 
-        {/* Interactive Before/After Drag Panel */}
-        <div className="relative mt-10 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 select-none">
+        {/* Mobile crisp card toggle (no text overlap or clipping on narrow phones) */}
+        <div className="mt-8 sm:hidden">
+          <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-800 bg-slate-900/80 p-1">
+            <button
+              type="button"
+              onClick={() => setMobileSide('before')}
+              className={`min-h-[44px] rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                mobileSide === 'before'
+                  ? 'bg-rose-500/20 text-rose-200 border border-rose-400/40'
+                  : 'text-slate-400 border border-transparent'
+              }`}
+            >
+              Trước · QR dán bàn
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileSide('after')}
+              className={`min-h-[44px] rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                mobileSide === 'after'
+                  ? 'bg-teal-500/20 text-teal-200 border border-teal-400/40'
+                  : 'text-slate-400 border border-transparent'
+              }`}
+            >
+              Sau · Q-SYNC + MAIL
+            </button>
+          </div>
+
+          {mobileSide === 'before' ? (
+            <div className="mt-4 rounded-2xl border border-rose-500/30 bg-gradient-to-br from-[#1F1720] to-slate-950 p-6">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/40 bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-200">
+                <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                TRƯỚC · QR dán bàn truyền thống
+              </span>
+              <h3 className="mt-4 text-xl font-bold text-slate-50">
+                Dễ hỏng, dễ bị dán đè &amp; dễ kẹt khi cao điểm
+              </h3>
+              <ul className="mt-4 space-y-3 text-sm text-slate-200">
+                {BEFORE_POINTS.map((p) => (
+                  <li key={p} className="flex items-start gap-2.5">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <div className="mt-4 rounded-2xl border border-teal-500/30 bg-gradient-to-br from-[#0A2229] to-slate-950 p-6">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/40 bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-200">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                SAU · Q-SYNC + MAIL
+              </span>
+              <h3 className="mt-4 text-xl font-bold text-slate-50">
+                Điểm chạm Wi-Fi ổn định, có đường lui 2 tầng
+              </h3>
+              <ul className="mt-4 space-y-3 text-sm text-slate-200">
+                {AFTER_POINTS.map((p) => (
+                  <li key={p} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        {/* Desktop/Tablet interactive Before/After Drag Panel */}
+        <div className="relative mt-10 hidden overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 select-none sm:block">
           <div className="relative min-h-[380px] sm:min-h-[340px]">
             {/* AFTER LAYER (Background full width) */}
             <div className="flex h-full min-h-[380px] sm:min-h-[340px] w-full flex-col justify-between bg-gradient-to-br from-[#0A2229] via-slate-950 to-[#0B1120] p-6 sm:p-10">
               <div className="ml-auto max-w-md text-right">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/40 bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-200">
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  SAU · Q-SYNC + MAIL (dự phòng, không phải email)
+                  SAU · Q-SYNC + MAIL
                 </span>
                 <h3 className="mt-4 text-xl font-bold text-slate-50 sm:text-2xl">
                   Điểm chạm Wi-Fi ổn định, có đường lui 2 tầng
@@ -105,8 +173,8 @@ export function BeforeAfterSection() {
           </div>
         </div>
 
-        {/* Accessible quick buttons for mobile / keyboard */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+        {/* Accessible quick buttons for tablet/keyboard */}
+        <div className="mt-4 hidden flex-wrap items-center justify-between gap-3 text-xs text-slate-400 sm:flex">
           <div className="flex gap-2">
             <button
               type="button"

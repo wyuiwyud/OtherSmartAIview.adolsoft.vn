@@ -340,59 +340,54 @@ export function DemoSandbox() {
 
   return (
     <section id="demo" className="border-b border-slate-800/80 py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Section Header */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-teal-300">
-              Interactive Demo Sandbox · Shared State
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-teal-300">
+              Demo tương tác · Dữ liệu mô phỏng cục bộ
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-              Thử nghiệm trực tiếp 3 góc nhìn đồng bộ
+              Thử nghiệm 3 góc nhìn dùng chung state
             </h2>
             <p className="mt-3 text-base text-slate-300">
-              Đặt món ở Tab 1 → đơn nhảy ngay sang Tab 2 (<MailNote compact />). Đánh dấu hết món ở Tab 3 → Tab 1 khóa món tức thì.
+              Đặt món ở Tab 1 → đơn nhảy ngay sang Tab 2 (<MailNote />). Đánh dấu hết món ở Tab 3 → Tab 1 khóa món tức thì.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 font-mono text-[11px] text-amber-200">
-              MOCK LOCAL · Không gọi API thật
-            </span>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-teal-400/50 hover:text-teal-200"
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              Reset kịch bản
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex w-fit items-center gap-2 border-b border-slate-700 pb-1 text-xs font-semibold text-slate-300 transition hover:border-teal-400 hover:text-teal-200"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            Reset kịch bản
+          </button>
         </div>
 
-        {/* Tab Bar */}
+        {/* Clean underline Tab Bar (editorial, horizontal scroll on narrow mobile) */}
         <div
           role="tablist"
           aria-label="Ba góc nhìn demo Q-SYNC"
-          className="mt-10 grid grid-cols-1 gap-2 rounded-2xl border border-slate-800 bg-slate-900/80 p-1.5 sm:grid-cols-3"
+          className="no-scrollbar mt-10 flex flex-nowrap gap-5 overflow-x-auto border-b border-slate-800 sm:gap-7"
         >
           {[
             {
               id: 'guest' as const,
               title: '1. Khách (E-Menu)',
-              sub: `${cartCount} món trong giỏ`,
+              sub: `${cartCount} món`,
               icon: Smartphone,
             },
             {
               id: 'merchant' as const,
-              title: '2. Quán / MAIL (dự phòng)',
-              sub: `${orders.length} đơn · ${activeKdsCount} đang xử lý`,
+              title: '2. Quán / MAIL',
+              sub: `${activeKdsCount} đang làm`,
               icon: Monitor,
             },
             {
               id: 'board' as const,
               title: '3. Menu Board',
-              sub: `${DAYPART_META[daypart].label} · Chờ ~${estimatedWaitMin} phút`,
+              sub: `${DAYPART_META[daypart].label} · ~${estimatedWaitMin}p`,
               icon: Tv,
             },
           ].map((tab) => {
@@ -405,24 +400,22 @@ export function DemoSandbox() {
                 type="button"
                 aria-selected={selected}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-left transition ${
+                className={`inline-flex shrink-0 items-center gap-2 border-b-2 pb-4 whitespace-nowrap text-left transition ${
                   selected
-                    ? 'bg-teal-500/15 text-slate-50 border border-teal-400/40 shadow-sm'
-                    : 'text-slate-400 border border-transparent hover:bg-slate-800/70 hover:text-slate-200'
+                    ? 'border-teal-400 text-slate-50'
+                    : 'border-transparent text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Icon className={`h-4 w-4 shrink-0 ${selected ? 'text-teal-300' : 'text-slate-500'}`} aria-hidden="true" />
-                <div>
-                  <div className="text-sm font-semibold">{tab.title}</div>
-                  <div className="text-xs text-slate-400">{tab.sub}</div>
-                </div>
+                <span className="text-sm font-semibold">{tab.title}</span>
+                <span className="font-mono text-xs text-slate-500">{tab.sub}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Active Tab Panel */}
-        <div className="mt-6 rounded-2xl border border-slate-800 bg-[#0D1526] p-5 sm:p-7">
+        {/* Active Tab Panel (minimal surface, generous breathing room) */}
+        <div className="pt-8">
           {/* TAB 1: GUEST E-MENU */}
           {activeTab === 'guest' && (
             <div role="tabpanel" className="grid gap-8 lg:grid-cols-12">
@@ -708,13 +701,13 @@ export function DemoSandbox() {
                       onChange={(e) => setStaffTableInput(e.target.value)}
                       placeholder="Số bàn"
                       aria-label="Số bàn nhân viên bấm hộ"
-                      className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 sm:w-36"
+                      className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-base text-slate-100 sm:w-36 sm:text-xs"
                     />
                     <select
                       value={staffQuickItemId}
                       onChange={(e) => setStaffQuickItemId(e.target.value)}
                       aria-label="Chọn món bấm hộ"
-                      className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100"
+                      className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-base text-slate-100 sm:text-xs"
                     >
                       {MENU_ITEMS.filter((m) => !soldOutIds.includes(m.id)).map((m) => (
                         <option key={m.id} value={m.id}>
